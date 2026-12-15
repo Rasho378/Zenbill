@@ -68,7 +68,7 @@ pey **no tiene sandbox**: prueba en producción con **$0.01 MXN** pagando desde 
 | Pago que llega con el cobro ya expirado | `PAGADO` + marca de revisión "pago tardío". |
 | Webhook repetido | Se ignora (idempotente). |
 
-**Devoluciones:** CoDi es una transferencia directa; la app no puede revertirla. Se devuelve manualmente desde la cuenta bancaria del negocio y el admin lo anota con "Marcar resuelto" (p. ej. con la clave de rastreo). No vi un endpoint de devolución ni de cancelación en la API pública de pey; confírmalo con ellos.
+**Devoluciones:** CoDi es una transferencia directa; la app no puede revertirla. Se devuelve manualmente desde la cuenta bancaria del negocio y el admin lo anota con "Marcar resuelto" (p. ej. con la clave de rastreo). 
 
 ## Estructura
 
@@ -91,4 +91,4 @@ HTTPS obligatorio; `COOKIE_SECURE=true`; `TRUST_PROXY=true` si hay proxy; respal
 
 ## Documentos del proyecto
 
-[CHANGELOG](CHANGELOG.md) · [SECURITY](SECURITY.md) · [CONTRIBUTING](CONTRIBUTING.md) · [Guía de usuario](docs/GUIA-USUARIO.md) · [Despliegue](docs/DESPLIEGUE.md) · [Entrega del Hackatón](docs/ENTREGA-HACKATON.md)
+[CHANGELOG](CHANGELOG.md) · [SECURITY](SECURITY.md) · [CONTRIBUTING](CONTRIBUTING.md) · [Guía de usuario](docs/GUIA-USUARIO.md) 
