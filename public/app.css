@@ -1,0 +1,43 @@
+:root { --fondo:#0f1722; --panel:#172233; --borde:#2c3b52; --texto:#e9eef6; --suave:#9fb0c7; --acento:#3b82f6; --ok:#34d399; --mal:#f87171; --aviso:#fbbf24; }
+* { box-sizing: border-box; }
+body { margin:0; font:17px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif; background:var(--fondo); color:var(--texto); }
+main { max-width:460px; margin:0 auto; padding:16px 16px 48px; }
+h1 { font-size:24px; margin:8px 0 14px; }
+h2 { font-size:18px; margin:22px 0 8px; }
+label { display:block; margin:10px 0 2px; color:var(--suave); font-size:15px; }
+input, select, button { width:100%; font:inherit; color:inherit; padding:13px; margin:4px 0; border-radius:10px; border:1px solid var(--borde); background:var(--panel); }
+input:focus-visible, select:focus-visible, button:focus-visible, a:focus-visible, summary:focus-visible { outline:3px solid var(--acento); outline-offset:2px; }
+button { background:var(--acento); border-color:var(--acento); font-weight:600; cursor:pointer; }
+button.sec { background:transparent; border-color:var(--borde); font-weight:500; }
+button.chico { width:auto; padding:6px 12px; margin:0; font-size:14px; }
+button:disabled { opacity:.5; cursor:not-allowed; }
+a { color:#8ab4ff; }
+header.barra { display:flex; justify-content:space-between; align-items:center; gap:8px; padding:6px 0 10px; }
+header.barra small { color:var(--suave); display:block; }
+nav { display:flex; gap:6px; margin-bottom:6px; }
+nav button { margin:0; padding:9px 4px; font-size:15px; background:transparent; border-color:var(--borde); font-weight:500; }
+nav button[aria-current="page"] { background:var(--acento); border-color:var(--acento); font-weight:700; }
+.fila2 { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.msg { min-height:1.4em; margin:10px 0; }
+.err { color:var(--mal); } .okc { color:var(--ok); } .espera { color:var(--aviso); }
+.caja { background:var(--panel); border:1px solid var(--borde); border-radius:12px; padding:14px; margin:12px 0; }
+.estado { font-size:22px; margin:6px 0; } .estado.ok { color:var(--ok); } .estado.bad { color:var(--mal); } .estado.warn,.estado.wait { color:var(--aviso); }
+.monto { font-size:34px; font-weight:700; margin:4px 0; }
+img.qr { width:100%; background:#fff; padding:10px; border-radius:12px; }
+table { width:100%; border-collapse:collapse; font-size:15px; }
+th, td { text-align:left; padding:8px 4px; border-bottom:1px solid var(--borde); vertical-align:top; }
+.tabla { overflow-x:auto; }
+.chip { display:inline-block; padding:1px 8px; border-radius:99px; font-size:13px; border:1px solid var(--borde); }
+.chip.PAGADO { color:var(--ok); border-color:var(--ok); } .chip.EXPIRADO,.chip.ERROR { color:var(--mal); border-color:var(--mal); }
+.chip.PENDIENTE,.chip.REVISION,.chip.CREANDO { color:var(--aviso); border-color:var(--aviso); }
+details { margin:10px 0; } summary { cursor:pointer; color:var(--suave); }
+ol, ul { padding-left:22px; } li { margin:4px 0; }
+.recibo { text-align:center; } .recibo dl { text-align:left; background:var(--panel); border:1px solid var(--borde); border-radius:12px; padding:10px 14px; }
+.recibo dt { color:var(--suave); font-size:14px; margin-top:8px; } .recibo dd { margin:0; word-break:break-word; }
+.negocio { color:var(--suave); margin:8px 0 0; } .aviso { color:var(--suave); font-size:14px; }
+@media print { body { background:#fff; color:#000; } .recibo dl { border-color:#999; background:#fff; } button, .aviso { display:none; } }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior:auto; } }
+
+.eslogan { color:var(--suave); margin:-8px 0 14px; }
+.enlace { font-size:14px; }
+footer.pie { margin-top:28px; font-size:14px; color:var(--suave); text-align:center; }

@@ -1,0 +1,35 @@
+INSTRUCCIONES PARA PROBAR ZENBILL
+
+Demo pública: [PEGA AQUÍ LA URL HTTPS]
+Usuario de prueba (cajero): [USUARIO]    Contraseña: [CONTRASEÑA]
+Usuario administrador de prueba (opcional): [USUARIO] / [CONTRASEÑA]
+
+Importante: Zenbill opera en el ambiente productivo de pey y los cobros mueven dinero real hacia la cuenta del equipo. Por eso el usuario de prueba tiene un monto máximo bajo ([MONTO MÁXIMO] MXN). Recomendamos probar con $0.01 MXN. Si prefieres no pagar, el video de demostración muestra el flujo completo.
+
+Prueba 1: cobro con QR
+1. Entra con el usuario de prueba.
+2. En "Cobrar" escribe monto 0.01 y concepto "Prueba".
+3. Pulsa "Cobrar con QR". Aparece el código y el estado "Esperando pago".
+4. Con la app de tu banco, abre la opción de pagar con CoDi, escanea el QR y autoriza.
+5. En unos segundos la pantalla cambia a "¡Pago recibido!".
+6. Pulsa "Copiar enlace del recibo" o "Ver recibo" y ábrelo (incluso en otra ventana sin sesión): muestra monto, folio, fecha y estado.
+
+Prueba 2: cobro con notificación
+1. Escribe monto 0.01, concepto y un celular de 10 dígitos registrado en CoDi.
+2. Pulsa "Enviar notificación al celular".
+3. El celular recibe la solicitud de pago en su app bancaria; al autorizarla, Zenbill muestra "Pago recibido".
+
+Prueba 3: cobro que expira (sin pagar)
+1. Crea un cobro con QR y no lo pagues.
+2. Al vencer (aprox. 10 minutos más una pequeña holgura) el estado pasa a "EXPIRADO". Abre el recibo: indica que no se realizó ningún cargo.
+
+Prueba 4: historial y roles
+1. En "Historial" aparecen los cobros del usuario con su estado.
+2. Con el administrador, la pestaña "Admin" muestra todos los cobros, usuarios, pagos que requieren revisión, bitácora y la exportación a CSV.
+
+Qué verifica cada prueba: creación de cobros QR y push con el API de pey, confirmación por webhook firmado (con consulta de respaldo), expiración, recibos públicos y separación de permisos entre cajero y administrador.
+
+Notas
+- El cliente que paga no necesita cuenta en Zenbill.
+- Un cobro no se puede cancelar: vence solo.
+- Pruebas automáticas del código (sin mover dinero): "npm install" y "npm test" en el repositorio [ENLACE AL REPOSITORIO, si lo compartes].

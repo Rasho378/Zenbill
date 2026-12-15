@@ -1,0 +1,17 @@
+Zenbill: cobra fácil y vive tranquilo.
+
+El problema. Quien reparte comida, pedidos o mensajería suele cobrar en efectivo en la puerta del cliente. Eso obliga a cargar dinero, dar cambio y asumir el riesgo de llevarlo encima. Los cobros por transferencia manual, además, dependen de que el cliente envíe una captura y de que alguien la revise.
+
+La solución. Zenbill es una aplicación web para negocios de comida, mensajería y reparto que permite cobrar a domicilio sin efectivo con CoDi. El repartidor o el negocio escribe el monto y el concepto del pedido y elige una de dos formas de cobrar: mostrar un código QR que el cliente escanea con la app de su banco, o enviar una notificación de cobro al celular del cliente. En cuanto el pago llega, la pantalla muestra "Pago recibido" y se genera un recibo con enlace, que se puede copiar y mandar al cliente. El cliente no necesita cuenta ni instalar nada: paga desde su propio banco. El dinero va directo a la cuenta del negocio; Zenbill nunca lo custodia.
+
+Cómo usa el API de pey.
+- Crea cobros con POST /codi/qr (QR) y POST /codi/pn (notificación push), enviando monto, concepto, vigencia, una referencia numérica (numRef) y metadata para ligar cada pago con su pedido.
+- Recibe el webhook firmado de pago recibido (codi.qr.payment_received y codi.pn.payment_received), verifica la firma Standard Webhooks, ignora entregas repetidas y confirma el pago.
+- Como respaldo, consulta GET /transaction/codi/qr/{id} y GET /transaction/{id}, de modo que un webhook retrasado no deja un cobro sin confirmar. Pey no avisa cuando un cobro vence, así que Zenbill lo expira por su cuenta.
+- Verifica que el monto pagado coincida con el cobrado.
+
+Pensado para que el dinero no se pierda. Zenbill detecta pagos dobles (un QR puede pagarse más de una vez hasta que vence), pagos tardíos y pagos con monto distinto, y los manda a una lista de revisión para el administrador. Si un cobro expira o falla, el recibo dice con claridad que no se realizó ningún cargo.
+
+Seguridad y control. Hay dos roles: cajero (crea cobros y ve los suyos) y administrador (ve todo, gestiona usuarios, resuelve pagos dudosos y exporta a CSV). Las contraseñas se guardan cifradas, las sesiones usan cookies protegidas, el inicio de sesión se bloquea tras intentos fallidos, y todo queda en una bitácora. De los clientes solo se guardan los últimos 4 dígitos del celular. La llave del API vive únicamente en el servidor.
+
+Estado. Incluye pruebas automáticas del flujo completo contra un servicio de pey simulado. [Completa aquí, solo si es cierto: "Probado en producción con un cobro real de $0.01 MXN pagado desde un banco."]
